@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peryshidia Muchai — Software Developer & QA Engineer</title>
+<meta name="description" content="Portfolio of Peryshidia Muchai — Software Developer, QA Engineer and IT Support Specialist based in Nairobi, Kenya.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ SCROLL PROGRESS ============ -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ============ STATUS BAR (signature element) ============ -->
+<div class="status-bar" id="statusBar">
+  <div class="status-bar__track">
+    <span class="status-chip"><i class="fa-solid fa-circle-check"></i> build passing</span>
+    <span class="status-sep">/</span>
+    <span class="status-chip">tests <strong>42/42</strong></span>
+    <span class="status-sep">/</span>
+    <span class="status-chip">coverage <strong>95%</strong></span>
+    <span class="status-sep">/</span>
+    <span class="status-chip">env <strong>nairobi, ke</strong></span>
+    <span class="status-sep">/</span>
+    <span class="status-chip">status <strong>open to work</strong></span>
+    <span class="status-sep">/</span>
+    <!-- duplicate for seamless marquee loop -->
+    <span class="status-chip"><i class="fa-solid fa-circle-check"></i> build passing</span>
+    <span class="status-sep">/</span>
+    <span class="status-chip">tests <strong>42/42</strong></span>
+    <span class="status-sep">/</span>
+    <span class="status-chip">coverage <strong>95%</strong></span>
+    <span class="status-sep">/</span>
+    <span class="status-chip">env <strong>nairobi, ke</strong></span>
+    <span class="status-sep">/</span>
+    <span class="status-chip">status <strong>open to work</strong></span>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#top" class="nav__brand">
+      <span class="nav__brand-mark">PM</span>
+      <span class="nav__brand-text">peryshidia<span class="dim">.muchai</span></span>
+    </a>
+
+    <nav class="nav__links" id="navLinks">
+      <a href="#about" data-nav>about</a>
+      <a href="#skills" data-nav>skills</a>
+      <a href="#experience" data-nav>experience</a>
+      <a href="#projects" data-nav>projects</a>
+      <a href="#qa" data-nav>qa suite</a>
+      <a href="#education" data-nav>education</a>
+      <a href="#contact" data-nav>contact</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <a href="#contact" class="btn btn--sm btn--primary">Hire me</a>
+      <button id="menuToggle" class="icon-btn nav__burger" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero__grid">
+      <div class="hero__copy reveal">
+        <p class="eyebrow mono"><span class="dot"></span> 01-hero.test.js <span class="pass">✓ passed</span></p>
+        <h1 class="hero__name">Peryshidia<br>Muchai</h1>
+        <p class="hero__role mono">
+          <span id="typedRole">Software Developer</span><span class="caret">|</span>
+        </p>
+        <p class="hero__summary">
+          Software Developer and IT Help Desk Technician with hands-on experience building
+          scalable applications, performing software quality assurance, and providing
+          reliable technical support. I ship features, then I try to break them — writing
+          test cases, chasing regressions, and validating fixes before anything reaches
+          production.
+        </p>
+        <div class="hero__actions">
+          <a href="assets/Peryshidia-Muchai-CV.pdf" download class="btn btn--primary">
+            <i class="fa-solid fa-arrow-down"></i> Download CV
+          </a>
+          <a href="#contact" class="btn btn--ghost">Contact me</a>
+          <a href="#projects" class="btn btn--ghost">View projects</a>
+        </div>
+      </div>
+
+      <div class="hero__panel reveal" style="--delay:120ms">
+        <div class="console">
+          <div class="console__bar">
+            <span class="console__dot" style="--c:#ff5f56"></span>
+            <span class="console__dot" style="--c:#ffbd2e"></span>
+            <span class="console__dot" style="--c:#27c93f"></span>
+            <span class="console__title mono">qa_report.log</span>
+          </div>
+          <div class="console__body mono">
+            <p><span class="console__prompt">$</span> run test-suite --profile=career</p>
+            <p class="console__line"><i class="fa-solid fa-check"></i> app_development ............ <b>pass</b></p>
+            <p class="console__line"><i class="fa-solid fa-check"></i> manual_testing .............. <b>pass</b></p>
+            <p class="console__line"><i class="fa-solid fa-check"></i> api_testing (postman) ....... <b>pass</b></p>
+            <p class="console__line"><i class="fa-solid fa-check"></i> regression_suite ............ <b>pass</b></p>
+            <p class="console__line"><i class="fa-solid fa-check"></i> it_support .................. <b>pass</b></p>
+            <p class="console__result">5 suites, 0 failures — <span class="pass">ready to ship</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="scroll-hint" id="scrollHint" aria-label="Scroll down">
+      <i class="fa-solid fa-chevron-down"></i>
+    </button>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="section__inner">
+      <p class="eyebrow mono reveal">02-about.test.js <span class="pass">✓ passed</span></p>
+      <div class="about__grid">
+        <div class="reveal">
+          <h2 class="section__title">About</h2>
+          <p class="section__lead">
+            I graduated in 2024 with a BSc in Information Technology from the Cooperative
+            University of Kenya, and I've been building and breaking software ever since.
+          </p>
+          <p>
+            My work sits at the intersection of building and verifying: as a developer I
+            design and ship features; as a QA engineer I write the test cases that try to
+            prove myself wrong. That habit of double-checking carries into everything —
+            debugging a production issue, configuring a printer for a colleague, or
+            documenting a fix so the next person doesn't have to repeat my steps.
+          </p>
+          <p>
+            I'm most energised by frontend and backend development, automation and API
+            testing, and the kind of UI/UX problems that only show up once real users touch
+            the product. Outside of shipped work, I'm continuously picking up new tools and
+            tightening my testing process.
+          </p>
+        </div>
+        <div class="about__config reveal" style="--delay:120ms">
+          <div class="config-card mono">
+            <p class="config-card__title"># profile.config</p>
+            <ul class="config-list">
+              <li><span>degree</span><b>BSc, Information Technology</b></li>
+              <li><span>university</span><b>Cooperative University of Kenya</b></li>
+              <li><span>graduated</span><b>2024</b></li>
+              <li><span>base</span><b>Nairobi, Kenya</b></li>
+              <li><span>focus</span><b>dev · QA · IT support</b></li>
+              <li><span>interests</span><b>automation, API testing, UI/UX</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="section section--muted" id="skills">
+    <div class="section__inner">
+      <p class="eyebrow mono reveal">03-skills.test.js <span class="pass">✓ passed</span></p>
+      <h2 class="section__title reveal">Skills &amp; coverage</h2>
+      <p class="section__lead reveal" style="--delay:60ms">Self-reported proficiency, tracked like everything else I test.</p>
+
+      <div class="skills__grid" id="skillsGrid">
+
+        <div class="skill-suite reveal">
+          <h3><i class="fa-solid fa-code"></i> Software Development</h3>
+          <div class="bars">
+            <div class="bar" data-value="85"><span class="bar__label">HTML &amp; CSS</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">85%</span></div>
+            <div class="bar" data-value="80"><span class="bar__label">JavaScript</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">80%</span></div>
+            <div class="bar" data-value="65"><span class="bar__label">TypeScript</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">65%</span></div>
+            <div class="bar" data-value="78"><span class="bar__label">REST APIs</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">78%</span></div>
+            <div class="bar" data-value="75"><span class="bar__label">Git &amp; GitHub</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">75%</span></div>
+          </div>
+        </div>
+
+        <div class="skill-suite reveal" style="--delay:80ms">
+          <h3><i class="fa-solid fa-vial-circle-check"></i> QA Engineering</h3>
+          <div class="bars">
+            <div class="bar" data-value="90"><span class="bar__label">Manual &amp; Functional Testing</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">90%</span></div>
+            <div class="bar" data-value="85"><span class="bar__label">Regression &amp; Smoke Testing</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">85%</span></div>
+            <div class="bar" data-value="82"><span class="bar__label">API Testing (Postman)</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">82%</span></div>
+            <div class="bar" data-value="80"><span class="bar__label">Test Case Design &amp; Docs</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">80%</span></div>
+            <div class="bar" data-value="70"><span class="bar__label">SDLC / STLC / Agile / Jira</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">70%</span></div>
+          </div>
+        </div>
+
+        <div class="skill-suite reveal" style="--delay:160ms">
+          <h3><i class="fa-solid fa-headset"></i> IT Support</h3>
+          <div class="bars">
+            <div class="bar" data-value="88"><span class="bar__label">Troubleshooting</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">88%</span></div>
+            <div class="bar" data-value="82"><span class="bar__label">Windows Administration</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">82%</span></div>
+            <div class="bar" data-value="80"><span class="bar__label">Software Installation</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">80%</span></div>
+            <div class="bar" data-value="75"><span class="bar__label">Printer &amp; Peripheral Config</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">75%</span></div>
+            <div class="bar" data-value="90"><span class="bar__label">Customer Support</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">90%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tag-cloud reveal" style="--delay:200ms">
+        <span class="tag">Basic SQL</span>
+        <span class="tag">Browser DevTools</span>
+        <span class="tag">Debugging</span>
+        <span class="tag">Software Architecture</span>
+        <span class="tag">Responsive Design</span>
+        <span class="tag">Analytical Thinking</span>
+        <span class="tag">Adaptability</span>
+        <span class="tag">Attention to Detail</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="section" id="experience">
+    <div class="section__inner">
+      <p class="eyebrow mono reveal">04-experience.test.js <span class="pass">✓ passed</span></p>
+      <h2 class="section__title reveal">Experience</h2>
+
+      <div class="timeline" id="timeline">
+
+        <article class="tl-item reveal">
+          <div class="tl-item__dot"></div>
+          <div class="tl-item__card">
+            <p class="tl-item__date mono">01/2025 — Present · Nairobi, Kenya</p>
+            <h3>Software Developer <span class="tl-item__co">· Nanatech Ltd</span></h3>
+            <ul>
+              <li>Develop and maintain applications, ensuring scalability and usability</li>
+              <li>Collaborate with teams to design, test, and deploy solutions</li>
+              <li>Debug and optimise systems to improve performance</li>
+              <li>Write test cases, run API tests in Postman, and validate fixes before deployment</li>
+              <li>Conduct regression testing ahead of releases</li>
+            </ul>
+            <p class="tl-item__key">Key project: <strong>Express Shop</strong> — a digital shopping platform for browsing, cart management, and checkout.</p>
+          </div>
+        </article>
+
+        <article class="tl-item reveal" style="--delay:60ms">
+          <div class="tl-item__dot"></div>
+          <div class="tl-item__card">
+            <p class="tl-item__date mono">04/2023 — 12/2024 · Nairobi, Kenya</p>
+            <h3>Social Media Manager <span class="tl-item__co">· Chacha Gents Wear</span></h3>
+            <ul>
+              <li>Managed social media accounts and grew online engagement</li>
+              <li>Boosted online sales by supporting customers through the store platform</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tl-item reveal" style="--delay:120ms">
+          <div class="tl-item__dot"></div>
+          <div class="tl-item__card">
+            <p class="tl-item__date mono">11/2022 — 04/2023 · Nairobi, Kenya</p>
+            <h3>Brand Ambassador <span class="tl-item__co">· Toptouch Marketing</span></h3>
+            <ul>
+              <li>Promoted brand identity and engaged customers through events</li>
+              <li>Built customer relationships, adapting presentations to different audiences</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tl-item reveal" style="--delay:180ms">
+          <div class="tl-item__dot"></div>
+          <div class="tl-item__card">
+            <p class="tl-item__date mono">09/2022 — 11/2022 · Nairobi, Kenya</p>
+            <h3>Brand Ambassador <span class="tl-item__co">· Tradco Ltd</span></h3>
+            <ul>
+              <li>Advocated for brand values and boosted team sales revenue</li>
+              <li>Built trust with customers by tailoring expert advice</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tl-item reveal" style="--delay:240ms">
+          <div class="tl-item__dot"></div>
+          <div class="tl-item__card">
+            <p class="tl-item__date mono">06/2022 — 09/2022 · Nairobi, Kenya</p>
+            <h3>IT Intern <span class="tl-item__co">· Rural Electrification &amp; Renewable Energy Corporation</span></h3>
+            <ul>
+              <li>Provided end-user IT support and troubleshooting</li>
+              <li>Installed and configured software, printers, and drivers</li>
+              <li>Documented issues in Excel and maintained IT records</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="section section--muted" id="projects">
+    <div class="section__inner">
+      <p class="eyebrow mono reveal">05-projects.test.js <span class="pass">✓ passed</span></p>
+      <h2 class="section__title reveal">Projects</h2>
+
+      <div class="project-filters reveal" id="projectFilters">
+        <button class="filter-btn is-active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="dev">Development</button>
+        <button class="filter-btn" data-filter="qa">QA</button>
+      </div>
+
+      <div class="project-grid" id="projectGrid">
+
+        <article class="project-card reveal" data-cat="dev">
+          <div class="project-card__head">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="badge">Development</span>
+          </div>
+          <h3>Express Shop</h3>
+          <p>A digital shopping platform enabling customers to browse products, manage carts, and complete purchases seamlessly.</p>
+          <div class="chip-row">
+            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">API Integration</span>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-cat="dev" style="--delay:60ms">
+          <div class="project-card__head">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span class="badge">Development</span>
+          </div>
+          <h3>Insurance Management System</h3>
+          <p>Handles third-party and comprehensive cover, instalment and offline payments, policy renewals, and an admin dashboard.</p>
+          <div class="chip-row">
+            <span class="chip">Third-Party Cover</span><span class="chip">Instalments</span><span class="chip">Renewals</span><span class="chip">Admin Dashboard</span>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-cat="dev" style="--delay:120ms">
+          <div class="project-card__head">
+            <i class="fa-solid fa-house-chimney"></i>
+            <span class="badge">Development</span>
+          </div>
+          <h3>Rental Management System</h3>
+          <p>Manages tenants and properties with M-Pesa integration, automated receipts, rent collection, and reporting.</p>
+          <div class="chip-row">
+            <span class="chip">Tenant Mgmt</span><span class="chip">M-Pesa</span><span class="chip">Auto Receipts</span><span class="chip">Reports</span>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-cat="qa" style="--delay:180ms">
+          <div class="project-card__head">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <span class="badge badge--qa">QA</span>
+          </div>
+          <h3>QA Testing Portfolio</h3>
+          <p>A working set of manual test cases, bug reports, API test collections, and regression &amp; smoke checklists.</p>
+          <div class="chip-row">
+            <span class="chip">Test Cases</span><span class="chip">Bug Reports</span><span class="chip">Postman Collections</span><span class="chip">Checklists</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QA SHOWCASE ============ -->
+  <section class="section" id="qa">
+    <div class="section__inner">
+      <p class="eyebrow mono reveal">06-qa-suite.test.js <span class="pass">✓ passed</span></p>
+      <h2 class="section__title reveal">Quality assurance suite</h2>
+      <p class="section__lead reveal" style="--delay:60ms">
+        Before anything ships, I try to break it. Here's how that shows up in practice.
+      </p>
+
+      <div class="qa-grid">
+        <div class="qa-card reveal">
+          <i class="fa-solid fa-list-check"></i>
+          <h3>Functional &amp; Manual Testing</h3>
+          <p>Writing and executing test cases against requirements to confirm features behave as expected.</p>
+        </div>
+        <div class="qa-card reveal" style="--delay:60ms">
+          <i class="fa-solid fa-arrows-rotate"></i>
+          <h3>Regression &amp; Smoke Testing</h3>
+          <p>Re-verifying existing functionality after every change, plus fast sanity checks before deeper QA passes.</p>
+        </div>
+        <div class="qa-card reveal" style="--delay:120ms">
+          <i class="fa-solid fa-plug"></i>
+          <h3>API Testing</h3>
+          <p>Building and running Postman collections to validate endpoints, payloads, and error handling.</p>
+        </div>
+        <div class="qa-card reveal" style="--delay:180ms">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <h3>Exploratory &amp; Usability Testing</h3>
+          <p>Going off-script to surface edge cases and friction points a written test case wouldn't catch.</p>
+        </div>
+        <div class="qa-card reveal" style="--delay:240ms">
+          <i class="fa-solid fa-bug"></i>
+          <h3>Bug Reporting</h3>
+          <p>Clear, reproducible bug reports with steps, expected vs. actual behaviour, and severity.</p>
+        </div>
+        <div class="qa-card reveal" style="--delay:300ms">
+          <i class="fa-solid fa-file-lines"></i>
+          <h3>Test Planning &amp; Documentation</h3>
+          <p>Test plans and documentation that make QA repeatable for the next person on the project.</p>
+        </div>
+      </div>
+
+      <div class="stats reveal" style="--delay:200ms">
+        <div class="stat">
+          <span class="stat__num" data-count="120">0</span><span class="stat__suffix">+</span>
+          <p>Test cases written</p>
+        </div>
+        <div class="stat">
+          <span class="stat__num" data-count="350">0</span><span class="stat__suffix">+</span>
+          <p>Bugs identified</p>
+        </div>
+        <div class="stat">
+          <span class="stat__num" data-count="95">0</span><span class="stat__suffix">%</span>
+          <p>Regression coverage</p>
+        </div>
+        <div class="stat">
+          <span class="stat__num" data-count="100">0</span><span class="stat__suffix">+</span>
+          <p>API tests (Postman)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION & CERTS ============ -->
+  <section class="section section--muted" id="education">
+    <div class="section__inner">
+      <p class="eyebrow mono reveal">07-education.test.js <span class="pass">✓ passed</span></p>
+      <h2 class="section__title reveal">Education &amp; certifications</h2>
+
+      <div class="edu-grid">
+        <div class="edu-card reveal">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <div>
+            <h3>BSc, Information Technology</h3>
+            <p>Cooperative University of Kenya, Karen</p>
+            <p class="mono edu-date">09/2020 — 12/2024</p>
+          </div>
+        </div>
+        <div class="edu-card reveal" style="--delay:80ms">
+          <i class="fa-solid fa-school"></i>
+          <div>
+            <h3>KCSE — Grade B (Plain)</h3>
+            <p>Mary Leakey Girls' High School, Lower Kabete</p>
+            <p class="mono edu-date">01/2015 — 12/2019</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="cert-heading reveal">Certifications in progress</h3>
+      <div class="cert-grid">
+        <div class="cert-card reveal"><i class="fa-solid fa-vial"></i><span>Software Testing Fundamentals</span></div>
+        <div class="cert-card reveal" style="--delay:40ms"><i class="fa-solid fa-plug"></i><span>Postman API Testing</span></div>
+        <div class="cert-card reveal" style="--delay:80ms"><i class="fa-solid fa-arrows-spin"></i><span>Agile Fundamentals</span></div>
+        <div class="cert-card reveal" style="--delay:120ms"><i class="fa-brands fa-js"></i><span>JavaScript</span></div>
+        <div class="cert-card reveal" style="--delay:160ms"><i class="fa-brands fa-git-alt"></i><span>Git &amp; GitHub</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section" id="contact">
+    <div class="section__inner">
+      <p class="eyebrow mono reveal">08-contact.test.js <span class="pass">✓ passed</span></p>
+      <h2 class="section__title reveal">Let's work together</h2>
+      <p class="section__lead reveal" style="--delay:60ms">Open to Software Developer, Frontend Developer, and QA / Test Engineer roles.</p>
+
+      <div class="contact__grid">
+        <div class="contact__info reveal">
+          <a class="contact__row" href="mailto:peryshidiamuchai@gmail.com">
+            <i class="fa-solid fa-envelope"></i>
+            <div><span>Email</span><b>peryshidiamuchai@gmail.com</b></div>
+          </a>
+          <a class="contact__row" href="tel:+254722382308">
+            <i class="fa-solid fa-phone"></i>
+            <div><span>Phone</span><b>0722 382 308</b></div>
+          </a>
+          <div class="contact__row">
+            <i class="fa-solid fa-location-dot"></i>
+            <div><span>Location</span><b>Nairobi, Kenya</b></div>
+          </div>
+          <div class="contact__socials">
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+
+        <form class="contact__form reveal" id="contactForm" style="--delay:100ms">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" required placeholder="Tell me about the role or project"></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">
+            <span class="btn__label">Send message</span>
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+          <p class="form__status mono" id="formStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <span class="nav__brand-mark">PM</span>
+      <p>Building it, then trying to break it — before anyone else does.</p>
+    </div>
+    <nav class="footer__links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#qa">QA Suite</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="footer__socials">
+      <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="mailto:peryshidiamuchai@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+  </div>
+  <p class="footer__copy mono">© <span id="year"></span> Peryshidia Muchai — built &amp; tested with care.</p>
+</footer>
+
+<button id="backToTop" class="back-to-top" aria-label="Back to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
