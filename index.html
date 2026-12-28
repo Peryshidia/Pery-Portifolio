@@ -1,1252 +1,273 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Peryshidia Muchai — Software Developer & QA Engineer</title>
-<meta name="description" content="Portfolio of Peryshidia Muchai — Software Developer, QA Engineer and IT Support Specialist based in Nairobi, Kenya.">
+<section class="section" id="about">
+  <div class="section__inner">
+    <p class="eyebrow">02 — ABOUT ME</p>
+    <h2 class="section__title">Bridging Technology &amp; Business</h2>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<style>
-/* =========================================================
-   TOKENS
-   ========================================================= */
-:root{
-  --bg:            #F5F6F2;
-  --bg-alt:        #EDEFE9;
-  --surface:       #FFFFFF;
-  --ink:           #14181F;
-  --muted:         #5B6472;
-  --line:          #DCE0DA;
-  --accent-pass:   #1FAA59;
-  --accent-pass-soft: #E4F5EA;
-  --accent-dev:    #2452C9;
-  --accent-dev-soft: #E7ECFB;
-  --accent-warn:   #C97A2B;
-
-  --font-display: 'Space Grotesk', sans-serif;
-  --font-body:    'IBM Plex Sans', sans-serif;
-  --font-mono:    'IBM Plex Mono', monospace;
-
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-
-  --shadow-sm: 0 1px 2px rgba(20,24,31,0.06);
-  --shadow-md: 0 8px 24px rgba(20,24,31,0.08);
-  --shadow-lg: 0 20px 48px rgba(20,24,31,0.14);
-
-  --maxw: 1160px;
-  --status-h: 34px;
-  --nav-h: 72px;
-
-  color-scheme: light;
-}
-
-html.dark{
-  --bg:            #0E1116;
-  --bg-alt:        #12161D;
-  --surface:       #171B23;
-  --ink:           #EDEFEE;
-  --muted:         #99A2AE;
-  --line:          #262C36;
-  --accent-pass:   #37D07A;
-  --accent-pass-soft: rgba(55,208,122,0.12);
-  --accent-dev:    #6E93F7;
-  --accent-dev-soft: rgba(110,147,247,0.14);
-  --accent-warn:   #E0A354;
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
-  --shadow-md: 0 8px 24px rgba(0,0,0,0.45);
-  --shadow-lg: 0 20px 48px rgba(0,0,0,0.55);
-  color-scheme: dark;
-}
-
-*,*::before,*::after{ box-sizing:border-box; }
-html{ scroll-behavior:smooth; scroll-padding-top: calc(var(--status-h) + var(--nav-h) + 12px); }
-@media (prefers-reduced-motion: reduce){
-  html{ scroll-behavior:auto; }
-  *,*::before,*::after{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
-}
-
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:var(--font-body);
-  font-size:16px;
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-  transition:background .3s ease, color .3s ease;
-}
-
-img{ max-width:100%; display:block; }
-a{ color:inherit; text-decoration:none; }
-ul{ margin:0; padding:0; list-style:none; }
-h1,h2,h3{ font-family:var(--font-display); margin:0; line-height:1.1; letter-spacing:-0.01em; }
-p{ margin:0 0 1em; color:var(--muted); }
-.mono{ font-family:var(--font-mono); }
-
-:focus-visible{
-  outline: 2px solid var(--accent-dev);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* =========================================================
-   UTILITIES
-   ========================================================= */
-.dot{ display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--accent-pass); box-shadow:0 0 0 3px var(--accent-pass-soft); }
-.pass{ color:var(--accent-pass); font-weight:600; }
-.dim{ color:var(--muted); font-weight:400; }
-
-.eyebrow{
-  font-size:0.78rem;
-  letter-spacing:0.02em;
-  color:var(--muted);
-  display:flex;
-  align-items:center;
-  gap:8px;
-  margin:0 0 14px;
-}
-
-.section{ padding: 110px 0; border-bottom:1px solid var(--line); }
-.section--muted{ background:var(--bg-alt); }
-.section__inner{ max-width:var(--maxw); margin:0 auto; padding:0 32px; }
-.section__title{ font-size: clamp(1.9rem, 3vw, 2.6rem); margin-bottom:16px; }
-.section__lead{ max-width:640px; font-size:1.05rem; margin-bottom:48px; }
-
-/* =========================================================
-   SCROLL PROGRESS
-   ========================================================= */
-.scroll-progress{
-  position:fixed; top:0; left:0; height:3px; width:0%;
-  background:linear-gradient(90deg, var(--accent-dev), var(--accent-pass));
-  z-index:1000;
-  transition:width .1s linear;
-}
-
-/* =========================================================
-   STATUS BAR (signature marquee)
-   ========================================================= */
-.status-bar{
-  position:sticky; top:0; z-index:60;
-  height:var(--status-h);
-  background:var(--ink);
-  color:var(--bg);
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-}
-html.dark .status-bar{ background:#05070A; }
-.status-bar__track{
-  display:flex;
-  gap:10px;
-  white-space:nowrap;
-  align-items:center;
-  padding-left:100%;
-  animation: marquee 26s linear infinite;
-  font-family:var(--font-mono);
-  font-size:0.72rem;
-  letter-spacing:0.03em;
-  text-transform:uppercase;
-}
-.status-chip{ display:inline-flex; align-items:center; gap:6px; opacity:0.9; }
-.status-chip i{ color:var(--accent-pass); font-size:0.7rem; }
-.status-chip strong{ color:#fff; font-weight:600; }
-.status-sep{ opacity:0.35; }
-@keyframes marquee{
-  from{ transform:translateX(0); }
-  to{ transform:translateX(-50%); }
-}
-
-/* =========================================================
-   NAV
-   ========================================================= */
-.nav{
-  position:sticky; top:var(--status-h); z-index:59;
-  height:var(--nav-h);
-  background:color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(10px);
-  border-bottom:1px solid var(--line);
-}
-.nav__inner{
-  max-width:var(--maxw); margin:0 auto; padding:0 32px; height:100%;
-  display:flex; align-items:center; justify-content:space-between; gap:24px;
-}
-.nav__brand{ display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:600; }
-.nav__brand-mark{
-  width:34px; height:34px; border-radius:8px;
-  background:var(--ink); color:var(--bg);
-  display:flex; align-items:center; justify-content:center;
-  font-size:0.75rem; letter-spacing:0.02em;
-}
-.nav__brand-text{ font-size:1.02rem; }
-
-.nav__links{ display:flex; gap:28px; font-size:0.92rem; }
-.nav__links a{ color:var(--muted); position:relative; padding:6px 0; transition:color .2s; }
-.nav__links a:hover{ color:var(--ink); }
-.nav__links a.is-active{ color:var(--ink); }
-.nav__links a.is-active::after{
-  content:''; position:absolute; left:0; right:0; bottom:-2px; height:2px; background:var(--accent-pass);
-  border-radius:2px;
-}
-
-.nav__actions{ display:flex; align-items:center; gap:10px; }
-.icon-btn{
-  width:38px; height:38px; border-radius:50%;
-  border:1px solid var(--line); background:var(--surface); color:var(--ink);
-  display:flex; align-items:center; justify-content:center; cursor:pointer;
-  transition:transform .2s, border-color .2s;
-}
-.icon-btn:hover{ transform:translateY(-1px); border-color:var(--accent-dev); }
-.nav__burger{ display:none; }
-
-/* =========================================================
-   BUTTONS
-   ========================================================= */
-.btn{
-  display:inline-flex; align-items:center; justify-content:center; gap:8px;
-  padding:13px 22px; border-radius:999px; font-weight:600; font-size:0.92rem;
-  border:1px solid transparent; cursor:pointer; transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
-  white-space:nowrap;
-}
-.btn--primary{ background:var(--ink); color:var(--bg); }
-.btn--primary:hover{ transform:translateY(-2px); box-shadow:var(--shadow-md); }
-.btn--ghost{ background:transparent; color:var(--ink); border-color:var(--line); }
-.btn--ghost:hover{ border-color:var(--accent-dev); color:var(--accent-dev); transform:translateY(-2px); }
-.btn--sm{ padding:9px 16px; font-size:0.82rem; }
-.btn--full{ width:100%; }
-
-/* =========================================================
-   HERO
-   ========================================================= */
-.hero{ position:relative; padding: 90px 32px 60px; max-width:var(--maxw); margin:0 auto; }
-.hero__grid{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:60px; align-items:center; }
-.hero__name{ font-size:clamp(2.6rem, 6vw, 4.6rem); margin:6px 0 18px; }
-.hero__role{ font-size:1.05rem; color:var(--accent-dev); margin-bottom:22px; min-height:1.4em; }
-.caret{ display:inline-block; margin-left:2px; animation:blink 1s step-end infinite; color:var(--accent-dev); }
-@keyframes blink{ 50%{ opacity:0; } }
-.hero__summary{ max-width:520px; font-size:1.05rem; }
-.hero__actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
-
-.console{
-  background:var(--ink); color:#EDEFEE; border-radius:var(--radius-lg);
-  overflow:hidden; box-shadow:var(--shadow-lg);
-}
-html.dark .console{ background:#05070A; }
-.console__bar{ display:flex; align-items:center; gap:8px; padding:14px 16px; border-bottom:1px solid rgba(255,255,255,0.08); }
-.console__dot{ width:11px; height:11px; border-radius:50%; background:var(--c); }
-.console__title{ margin-left:8px; font-size:0.76rem; opacity:0.6; }
-.console__body{ padding:22px 20px 26px; font-size:0.86rem; line-height:1.9; }
-.console__prompt{ color:var(--accent-pass); margin-right:6px; }
-.console__line{ opacity:0; animation: consoleReveal .4s ease forwards; }
-.console__line i{ color:var(--accent-pass); margin-right:8px; width:14px; }
-.console__line b{ color:#fff; font-weight:600; }
-.console__line:nth-child(2){ animation-delay:.5s; }
-.console__line:nth-child(3){ animation-delay:.8s; }
-.console__line:nth-child(4){ animation-delay:1.1s; }
-.console__line:nth-child(5){ animation-delay:1.4s; }
-.console__line:nth-child(6){ animation-delay:1.7s; }
-@keyframes consoleReveal{ from{ opacity:0; transform:translateX(-6px); } to{ opacity:1; transform:translateX(0); } }
-.console__result{ margin-top:14px; padding-top:14px; border-top:1px dashed rgba(255,255,255,0.15); opacity:0; animation: consoleReveal .4s ease forwards; animation-delay:2s; }
-
-.scroll-hint{
-  display:flex; margin:60px auto 0; width:38px; height:38px; border-radius:50%;
-  border:1px solid var(--line); background:transparent; color:var(--muted);
-  align-items:center; justify-content:center; cursor:pointer;
-  animation: bob 2.4s ease-in-out infinite;
-}
-@keyframes bob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(6px); } }
-
-/* =========================================================
-   ABOUT
-   ========================================================= */
-.about__grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:56px; align-items:start; }
-.config-card{
-  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md);
-  padding:26px; box-shadow:var(--shadow-sm);
-}
-.config-card__title{ color:var(--accent-dev); font-size:0.82rem; margin-bottom:16px; }
-.config-list li{ display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px dashed var(--line); font-size:0.86rem; }
-.config-list li:last-child{ border-bottom:none; }
-.config-list li span{ color:var(--muted); }
-.config-list li b{ font-weight:600; text-align:right; }
-
-/* =========================================================
-   SKILLS
-   ========================================================= */
-.skills__grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:26px; margin-bottom:40px; }
-.skill-suite{
-  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md);
-  padding:26px; box-shadow:var(--shadow-sm); transition:transform .25s ease, box-shadow .25s ease;
-}
-.skill-suite:hover{ transform:translateY(-4px); box-shadow:var(--shadow-md); }
-.skill-suite h3{ font-size:1.05rem; display:flex; align-items:center; gap:10px; margin-bottom:20px; }
-.skill-suite h3 i{ color:var(--accent-dev); }
-.bar{ margin-bottom:16px; }
-.bar:last-child{ margin-bottom:0; }
-.bar__label{ display:block; font-size:0.84rem; margin-bottom:6px; color:var(--ink); }
-.bar__track{ height:6px; border-radius:999px; background:var(--bg-alt); overflow:hidden; }
-html.dark .bar__track{ background:#0E1116; }
-.bar__fill{ height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg, var(--accent-dev), var(--accent-pass)); transition:width 1.1s cubic-bezier(.2,.8,.2,1); }
-.bar__pct{ display:block; margin-top:4px; font-size:0.72rem; color:var(--muted); text-align:right; }
-
-.tag-cloud{ display:flex; flex-wrap:wrap; gap:10px; }
-.tag{
-  font-family:var(--font-mono); font-size:0.78rem; padding:7px 14px; border-radius:999px;
-  border:1px solid var(--line); color:var(--muted); background:var(--surface);
-}
-
-/* =========================================================
-   TIMELINE
-   ========================================================= */
-.timeline{ position:relative; padding-left:28px; }
-.timeline::before{ content:''; position:absolute; left:5px; top:6px; bottom:6px; width:2px; background:var(--line); }
-.tl-item{ position:relative; padding-bottom:44px; }
-.tl-item:last-child{ padding-bottom:0; }
-.tl-item__dot{ position:absolute; left:-28px; top:6px; width:12px; height:12px; border-radius:50%; background:var(--accent-pass); box-shadow:0 0 0 4px var(--accent-pass-soft); }
-.tl-item__card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md); padding:26px 28px; box-shadow:var(--shadow-sm); }
-.tl-item__date{ color:var(--accent-dev); font-size:0.76rem; margin-bottom:8px; }
-.tl-item__card h3{ font-size:1.15rem; margin-bottom:14px; }
-.tl-item__co{ font-family:var(--font-body); font-weight:400; color:var(--muted); font-size:0.9rem; }
-.tl-item__card ul{ display:flex; flex-direction:column; gap:8px; margin-bottom:8px; }
-.tl-item__card li{ position:relative; padding-left:18px; font-size:0.92rem; color:var(--muted); }
-.tl-item__card li::before{ content:'—'; position:absolute; left:0; color:var(--accent-dev); }
-.tl-item__key{ margin-top:10px; padding-top:14px; border-top:1px dashed var(--line); font-size:0.88rem; }
-
-/* =========================================================
-   PROJECTS
-   ========================================================= */
-.project-filters{ display:flex; gap:10px; margin-bottom:32px; }
-.filter-btn{
-  font-family:var(--font-mono); font-size:0.8rem; padding:9px 18px; border-radius:999px;
-  border:1px solid var(--line); background:var(--surface); color:var(--muted); cursor:pointer;
-  transition:all .2s ease;
-}
-.filter-btn:hover{ color:var(--ink); }
-.filter-btn.is-active{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
-
-.project-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:24px; }
-.project-card{
-  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md);
-  padding:28px; box-shadow:var(--shadow-sm); transition:transform .25s ease, box-shadow .25s ease;
-}
-.project-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow-md); }
-.project-card__head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
-.project-card__head i{ font-size:1.4rem; color:var(--accent-dev); }
-.badge{ font-family:var(--font-mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:.04em; padding:5px 10px; border-radius:999px; background:var(--accent-dev-soft); color:var(--accent-dev); }
-.badge--qa{ background:var(--accent-pass-soft); color:var(--accent-pass); }
-.project-card h3{ font-size:1.15rem; margin-bottom:10px; }
-.project-card p{ font-size:0.92rem; margin-bottom:16px; }
-.chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
-.chip{ font-size:0.72rem; font-family:var(--font-mono); padding:5px 10px; border-radius:6px; background:var(--bg-alt); color:var(--muted); }
-.project-card.is-hidden{ display:none; }
-
-/* =========================================================
-   QA SHOWCASE
-   ========================================================= */
-.qa-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; margin-bottom:60px; }
-.qa-card{
-  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md);
-  padding:26px; box-shadow:var(--shadow-sm); transition:transform .25s ease;
-}
-.qa-card:hover{ transform:translateY(-4px); }
-.qa-card i{ font-size:1.3rem; color:var(--accent-pass); margin-bottom:14px; display:block; }
-.qa-card h3{ font-size:1rem; margin-bottom:8px; }
-.qa-card p{ font-size:0.86rem; margin:0; }
-
-.stats{ display:grid; grid-template-columns:repeat(4, 1fr); gap:24px; padding-top:40px; border-top:1px solid var(--line); }
-.stat{ text-align:center; }
-.stat__num{ font-family:var(--font-display); font-size:2.6rem; font-weight:600; color:var(--ink); }
-.stat__suffix{ font-family:var(--font-display); font-size:2.6rem; font-weight:600; color:var(--accent-pass); }
-.stat p{ margin-top:6px; font-size:0.86rem; }
-
-/* =========================================================
-   EDUCATION & CERTS
-   ========================================================= */
-.edu-grid{ display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-bottom:56px; }
-.edu-card{ display:flex; gap:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md); padding:26px; box-shadow:var(--shadow-sm); }
-.edu-card i{ font-size:1.5rem; color:var(--accent-dev); flex-shrink:0; }
-.edu-card h3{ font-size:1.02rem; margin-bottom:6px; }
-.edu-card p{ margin:0 0 4px; font-size:0.88rem; }
-.edu-date{ color:var(--muted); font-size:0.76rem !important; }
-
-.cert-heading{ font-size:1.1rem; margin-bottom:20px; }
-.cert-grid{ display:grid; grid-template-columns:repeat(5, 1fr); gap:16px; }
-.cert-card{
-  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md);
-  padding:20px 14px; text-align:center; box-shadow:var(--shadow-sm);
-  display:flex; flex-direction:column; align-items:center; gap:10px;
-  transition:transform .25s ease;
-}
-.cert-card:hover{ transform:translateY(-4px); }
-.cert-card i{ font-size:1.3rem; color:var(--accent-warn); }
-.cert-card span{ font-size:0.78rem; color:var(--muted); }
-
-/* =========================================================
-   CONTACT
-   ========================================================= */
-.contact__grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; }
-.contact__info{ display:flex; flex-direction:column; gap:4px; }
-.contact__row{ display:flex; align-items:center; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); }
-.contact__row i{ width:38px; height:38px; border-radius:50%; background:var(--accent-dev-soft); color:var(--accent-dev); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-.contact__row div{ display:flex; flex-direction:column; gap:2px; }
-.contact__row span{ font-size:0.76rem; color:var(--muted); }
-.contact__row b{ font-size:0.98rem; font-weight:600; }
-.contact__socials{ display:flex; gap:12px; margin-top:22px; }
-.contact__socials a{
-  width:42px; height:42px; border-radius:50%; border:1px solid var(--line);
-  display:flex; align-items:center; justify-content:center; transition:all .2s ease;
-}
-.contact__socials a:hover{ background:var(--ink); color:var(--bg); transform:translateY(-2px); }
-
-.contact__form{ display:flex; flex-direction:column; gap:18px; }
-.field{ display:flex; flex-direction:column; gap:8px; }
-.field label{ font-size:0.82rem; color:var(--muted); }
-.field input, .field textarea{
-  font-family:var(--font-body); font-size:0.94rem; padding:13px 16px; border-radius:var(--radius-sm);
-  border:1px solid var(--line); background:var(--surface); color:var(--ink); resize:vertical;
-  transition:border-color .2s ease;
-}
-.field input:focus, .field textarea:focus{ border-color:var(--accent-dev); outline:none; }
-.form__status{ min-height:1.2em; font-size:0.8rem; color:var(--accent-pass); }
-
-/* =========================================================
-   FOOTER
-   ========================================================= */
-.footer{ padding:60px 32px 30px; }
-.footer__inner{
-  max-width:var(--maxw); margin:0 auto; display:flex; justify-content:space-between; align-items:flex-start; gap:40px; flex-wrap:wrap;
-  padding-bottom:30px; border-bottom:1px solid var(--line);
-}
-.footer__inner > div p{ margin-top:12px; max-width:220px; font-size:0.86rem; }
-.footer__links{ display:flex; gap:22px; font-size:0.9rem; }
-.footer__links a{ color:var(--muted); transition:color .2s; }
-.footer__links a:hover{ color:var(--ink); }
-.footer__socials{ display:flex; gap:12px; }
-.footer__socials a{
-  width:38px; height:38px; border-radius:50%; border:1px solid var(--line);
-  display:flex; align-items:center; justify-content:center; transition:all .2s ease;
-}
-.footer__socials a:hover{ background:var(--ink); color:var(--bg); }
-.footer__copy{ max-width:var(--maxw); margin:24px auto 0; padding:0 32px; font-size:0.76rem; color:var(--muted); text-align:center; }
-
-.back-to-top{
-  position:fixed; right:24px; bottom:24px; width:44px; height:44px; border-radius:50%;
-  border:1px solid var(--line); background:var(--ink); color:var(--bg);
-  display:flex; align-items:center; justify-content:center; cursor:pointer;
-  opacity:0; pointer-events:none; transform:translateY(10px);
-  transition:opacity .25s ease, transform .25s ease;
-  z-index:80;
-}
-.back-to-top.is-visible{ opacity:1; pointer-events:auto; transform:translateY(0); }
-
-/* =========================================================
-   SCROLL REVEAL
-   ========================================================= */
-.reveal{
-  opacity:0; transform:translateY(18px);
-  transition:opacity .6s ease, transform .6s ease;
-  transition-delay: var(--delay, 0ms);
-}
-.reveal.is-visible{ opacity:1; transform:translateY(0); }
-
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
-@media (max-width: 980px){
-  .hero__grid{ grid-template-columns:1fr; }
-  .about__grid, .contact__grid{ grid-template-columns:1fr; }
-  .skills__grid{ grid-template-columns:1fr 1fr; }
-  .project-grid{ grid-template-columns:1fr; }
-  .qa-grid{ grid-template-columns:1fr 1fr; }
-  .edu-grid{ grid-template-columns:1fr; }
-  .cert-grid{ grid-template-columns:repeat(3, 1fr); }
-  .stats{ grid-template-columns:1fr 1fr; row-gap:32px; }
-}
-
-@media (max-width: 720px){
-  .nav__links{
-    position:fixed; top:calc(var(--status-h) + var(--nav-h)); left:0; right:0;
-    background:var(--surface); border-bottom:1px solid var(--line);
-    flex-direction:column; gap:0; padding:8px 32px;
-    transform:translateY(-12px); opacity:0; pointer-events:none;
-    transition:opacity .25s ease, transform .25s ease;
-  }
-  .nav__links.is-open{ transform:translateY(0); opacity:1; pointer-events:auto; }
-  .nav__links a{ padding:14px 0; border-bottom:1px solid var(--line); }
-  .nav__links a:last-child{ border-bottom:none; }
-  .nav__burger{ display:flex; }
-  .nav__actions .btn--sm{ display:none; }
-
-  .section{ padding:70px 0; }
-  .skills__grid{ grid-template-columns:1fr; }
-  .qa-grid{ grid-template-columns:1fr; }
-  .cert-grid{ grid-template-columns:repeat(2, 1fr); }
-  .stats{ grid-template-columns:1fr 1fr; }
-  .stat__num, .stat__suffix{ font-size:2rem; }
-  .hero__actions{ flex-direction:column; align-items:stretch; }
-  .hero__actions .btn{ width:100%; }
-}
-
-</style>
-</head>
-<body>
-
-<!-- ============ SCROLL PROGRESS ============ -->
-<div class="scroll-progress" id="scrollProgress"></div>
-
-<!-- ============ STATUS BAR (signature element) ============ -->
-<div class="status-bar" id="statusBar">
-  <div class="status-bar__track">
-    <span class="status-chip"><i class="fa-solid fa-circle-check"></i> build passing</span>
-    <span class="status-sep">/</span>
-    <span class="status-chip">tests <strong>42/42</strong></span>
-    <span class="status-sep">/</span>
-    <span class="status-chip">coverage <strong>95%</strong></span>
-    <span class="status-sep">/</span>
-    <span class="status-chip">env <strong>nairobi, ke</strong></span>
-    <span class="status-sep">/</span>
-    <span class="status-chip">status <strong>open to work</strong></span>
-    <span class="status-sep">/</span>
-    <!-- duplicate for seamless marquee loop -->
-    <span class="status-chip"><i class="fa-solid fa-circle-check"></i> build passing</span>
-    <span class="status-sep">/</span>
-    <span class="status-chip">tests <strong>42/42</strong></span>
-    <span class="status-sep">/</span>
-    <span class="status-chip">coverage <strong>95%</strong></span>
-    <span class="status-sep">/</span>
-    <span class="status-chip">env <strong>nairobi, ke</strong></span>
-    <span class="status-sep">/</span>
-    <span class="status-chip">status <strong>open to work</strong></span>
-  </div>
-</div>
-
-<!-- ============ NAV ============ -->
-<header class="nav" id="nav">
-  <div class="nav__inner">
-    <a href="#top" class="nav__brand">
-      <span class="nav__brand-mark">PM</span>
-      <span class="nav__brand-text">peryshidia<span class="dim">.muchai</span></span>
-    </a>
-
-    <nav class="nav__links" id="navLinks">
-      <a href="#about" data-nav>about</a>
-      <a href="#skills" data-nav>skills</a>
-      <a href="#experience" data-nav>experience</a>
-      <a href="#projects" data-nav>projects</a>
-      <a href="#qa" data-nav>qa suite</a>
-      <a href="#education" data-nav>education</a>
-      <a href="#contact" data-nav>contact</a>
-    </nav>
-
-    <div class="nav__actions">
-      <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode">
-        <i class="fa-solid fa-moon"></i>
-      </button>
-      <a href="#contact" class="btn btn--sm btn--primary">Hire me</a>
-      <button id="menuToggle" class="icon-btn nav__burger" aria-label="Toggle menu">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-    </div>
-  </div>
-</header>
-
-<main id="top">
-
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="hero">
-    <div class="hero__grid">
-      <div class="hero__copy reveal">
-        <p class="eyebrow mono"><span class="dot"></span> 01-hero.test.js <span class="pass">✓ passed</span></p>
-        <h1 class="hero__name">Peryshidia<br>Muchai</h1>
-        <p class="hero__role mono">
-          <span id="typedRole">Software Developer</span><span class="caret">|</span>
+    <div class="about__grid">
+      <div>
+        <p>
+          I am an IT professional with a BSc in Information
+          Technology and a background in Software Development,
+          currently specialising in Project Coordination,
+          Software Testing, Quality Assurance and System
+          Implementation.
         </p>
-        <p class="hero__summary">
-          Software Developer and IT Help Desk Technician with hands-on experience building
-          scalable applications, performing software quality assurance, and providing
-          reliable technical support. I ship features, then I try to break them — writing
-          test cases, chasing regressions, and validating fixes before anything reaches
-          production.
+
+        <p>
+          Currently working with Jiva Technologies and Sugen
+          as a Project Coordinator and Testing Engineer, I
+          coordinate technology projects, facilitate system
+          testing, track deliverables and support successful
+          system adoption.
         </p>
-        <div class="hero__actions">
-          <a href="assets/Peryshidia-Muchai-CV.pdf" download class="btn btn--primary">
-            <i class="fa-solid fa-arrow-down"></i> Download CV
-          </a>
-          <a href="#contact" class="btn btn--ghost">Contact me</a>
-          <a href="#projects" class="btn btn--ghost">View projects</a>
-        </div>
+
+        <p>
+          My experience includes requirements gathering,
+          User Acceptance Testing (UAT), defect tracking,
+          stakeholder engagement, project monitoring and
+          technical documentation.
+        </p>
+
+        <p>
+          I am passionate about bridging the gap between
+          technology and business operations, ensuring that
+          digital solutions are reliable, practical and
+          successfully adopted by their intended users.
+        </p>
       </div>
 
-      <div class="hero__panel reveal" style="--delay:120ms">
-        <div class="console">
-          <div class="console__bar">
-            <span class="console__dot" style="--c:#ff5f56"></span>
-            <span class="console__dot" style="--c:#ffbd2e"></span>
-            <span class="console__dot" style="--c:#27c93f"></span>
-            <span class="console__title mono">qa_report.log</span>
-          </div>
-          <div class="console__body mono">
-            <p><span class="console__prompt">$</span> run test-suite --profile=career</p>
-            <p class="console__line"><i class="fa-solid fa-check"></i> app_development ............ <b>pass</b></p>
-            <p class="console__line"><i class="fa-solid fa-check"></i> manual_testing .............. <b>pass</b></p>
-            <p class="console__line"><i class="fa-solid fa-check"></i> api_testing (postman) ....... <b>pass</b></p>
-            <p class="console__line"><i class="fa-solid fa-check"></i> regression_suite ............ <b>pass</b></p>
-            <p class="console__line"><i class="fa-solid fa-check"></i> it_support .................. <b>pass</b></p>
-            <p class="console__result">5 suites, 0 failures — <span class="pass">ready to ship</span></p>
-          </div>
-        </div>
+      <div class="config-card">
+        <h3 class="config-card__title mono">
+          # professional_profile
+        </h3>
+        <ul class="config-list">
+          <li><span>Degree</span><b>BSc Information Technology</b></li>
+          <li><span>University</span><b>Cooperative University of Kenya</b></li>
+          <li><span>Location</span><b>Nairobi, Kenya</b></li>
+          <li><span>Focus</span><b>Project Coordination &amp; QA</b></li>
+          <li><span>Specialisation</span><b>System Implementation</b></li>
+          <li><span>Background</span><b>Software Development</b></li>
+        </ul>
       </div>
-    </div>
-
-    <button class="scroll-hint" id="scrollHint" aria-label="Scroll down">
-      <i class="fa-solid fa-chevron-down"></i>
-    </button>
-  </section>
-
-  <!-- ============ ABOUT ============ -->
-  <section class="section" id="about">
-    <div class="section__inner">
-      <p class="eyebrow mono reveal">02-about.test.js <span class="pass">✓ passed</span></p>
-      <div class="about__grid">
-        <div class="reveal">
-          <h2 class="section__title">About</h2>
-          <p class="section__lead">
-            I graduated in 2024 with a BSc in Information Technology from the Cooperative
-            University of Kenya, and I've been building and breaking software ever since.
-          </p>
-          <p>
-            My work sits at the intersection of building and verifying: as a developer I
-            design and ship features; as a QA engineer I write the test cases that try to
-            prove myself wrong. That habit of double-checking carries into everything —
-            debugging a production issue, configuring a printer for a colleague, or
-            documenting a fix so the next person doesn't have to repeat my steps.
-          </p>
-          <p>
-            I'm most energised by frontend and backend development, automation and API
-            testing, and the kind of UI/UX problems that only show up once real users touch
-            the product. Outside of shipped work, I'm continuously picking up new tools and
-            tightening my testing process.
-          </p>
-        </div>
-        <div class="about__config reveal" style="--delay:120ms">
-          <div class="config-card mono">
-            <p class="config-card__title"># profile.config</p>
-            <ul class="config-list">
-              <li><span>degree</span><b>BSc, Information Technology</b></li>
-              <li><span>university</span><b>Cooperative University of Kenya</b></li>
-              <li><span>graduated</span><b>2024</b></li>
-              <li><span>base</span><b>Nairobi, Kenya</b></li>
-              <li><span>focus</span><b>dev · QA · IT support</b></li>
-              <li><span>interests</span><b>automation, API testing, UI/UX</b></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SKILLS ============ -->
-  <section class="section section--muted" id="skills">
-    <div class="section__inner">
-      <p class="eyebrow mono reveal">03-skills.test.js <span class="pass">✓ passed</span></p>
-      <h2 class="section__title reveal">Skills &amp; coverage</h2>
-      <p class="section__lead reveal" style="--delay:60ms">Self-reported proficiency, tracked like everything else I test.</p>
-
-      <div class="skills__grid" id="skillsGrid">
-
-        <div class="skill-suite reveal">
-          <h3><i class="fa-solid fa-code"></i> Software Development</h3>
-          <div class="bars">
-            <div class="bar" data-value="85"><span class="bar__label">HTML &amp; CSS</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">85%</span></div>
-            <div class="bar" data-value="80"><span class="bar__label">JavaScript</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">80%</span></div>
-            <div class="bar" data-value="65"><span class="bar__label">TypeScript</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">65%</span></div>
-            <div class="bar" data-value="78"><span class="bar__label">REST APIs</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">78%</span></div>
-            <div class="bar" data-value="75"><span class="bar__label">Git &amp; GitHub</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">75%</span></div>
-          </div>
-        </div>
-
-        <div class="skill-suite reveal" style="--delay:80ms">
-          <h3><i class="fa-solid fa-vial-circle-check"></i> QA Engineering</h3>
-          <div class="bars">
-            <div class="bar" data-value="90"><span class="bar__label">Manual &amp; Functional Testing</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">90%</span></div>
-            <div class="bar" data-value="85"><span class="bar__label">Regression &amp; Smoke Testing</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">85%</span></div>
-            <div class="bar" data-value="82"><span class="bar__label">API Testing (Postman)</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">82%</span></div>
-            <div class="bar" data-value="80"><span class="bar__label">Test Case Design &amp; Docs</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">80%</span></div>
-            <div class="bar" data-value="70"><span class="bar__label">SDLC / STLC / Agile / Jira</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">70%</span></div>
-          </div>
-        </div>
-
-        <div class="skill-suite reveal" style="--delay:160ms">
-          <h3><i class="fa-solid fa-headset"></i> IT Support</h3>
-          <div class="bars">
-            <div class="bar" data-value="88"><span class="bar__label">Troubleshooting</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">88%</span></div>
-            <div class="bar" data-value="82"><span class="bar__label">Windows Administration</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">82%</span></div>
-            <div class="bar" data-value="80"><span class="bar__label">Software Installation</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">80%</span></div>
-            <div class="bar" data-value="75"><span class="bar__label">Printer &amp; Peripheral Config</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">75%</span></div>
-            <div class="bar" data-value="90"><span class="bar__label">Customer Support</span><div class="bar__track"><div class="bar__fill"></div></div><span class="bar__pct mono">90%</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="tag-cloud reveal" style="--delay:200ms">
-        <span class="tag">Basic SQL</span>
-        <span class="tag">Browser DevTools</span>
-        <span class="tag">Debugging</span>
-        <span class="tag">Software Architecture</span>
-        <span class="tag">Responsive Design</span>
-        <span class="tag">Analytical Thinking</span>
-        <span class="tag">Adaptability</span>
-        <span class="tag">Attention to Detail</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ EXPERIENCE ============ -->
-  <section class="section" id="experience">
-    <div class="section__inner">
-      <p class="eyebrow mono reveal">04-experience.test.js <span class="pass">✓ passed</span></p>
-      <h2 class="section__title reveal">Experience</h2>
-
-      <div class="timeline" id="timeline">
-
-        <article class="tl-item reveal">
-          <div class="tl-item__dot"></div>
-          <div class="tl-item__card">
-            <p class="tl-item__date mono">01/2025 — Present · Nairobi, Kenya</p>
-            <h3>Software Developer <span class="tl-item__co">· Nanatech Ltd</span></h3>
-            <ul>
-              <li>Develop and maintain applications, ensuring scalability and usability</li>
-              <li>Collaborate with teams to design, test, and deploy solutions</li>
-              <li>Debug and optimise systems to improve performance</li>
-              <li>Write test cases, run API tests in Postman, and validate fixes before deployment</li>
-              <li>Conduct regression testing ahead of releases</li>
-            </ul>
-            <p class="tl-item__key">Key project: <strong>Express Shop</strong> — a digital shopping platform for browsing, cart management, and checkout.</p>
-          </div>
-        </article>
-
-        <article class="tl-item reveal" style="--delay:60ms">
-          <div class="tl-item__dot"></div>
-          <div class="tl-item__card">
-            <p class="tl-item__date mono">04/2023 — 12/2024 · Nairobi, Kenya</p>
-            <h3>Social Media Manager <span class="tl-item__co">· Chacha Gents Wear</span></h3>
-            <ul>
-              <li>Managed social media accounts and grew online engagement</li>
-              <li>Boosted online sales by supporting customers through the store platform</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="tl-item reveal" style="--delay:120ms">
-          <div class="tl-item__dot"></div>
-          <div class="tl-item__card">
-            <p class="tl-item__date mono">11/2022 — 04/2023 · Nairobi, Kenya</p>
-            <h3>Brand Ambassador <span class="tl-item__co">· Toptouch Marketing</span></h3>
-            <ul>
-              <li>Promoted brand identity and engaged customers through events</li>
-              <li>Built customer relationships, adapting presentations to different audiences</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="tl-item reveal" style="--delay:180ms">
-          <div class="tl-item__dot"></div>
-          <div class="tl-item__card">
-            <p class="tl-item__date mono">09/2022 — 11/2022 · Nairobi, Kenya</p>
-            <h3>Brand Ambassador <span class="tl-item__co">· Tradco Ltd</span></h3>
-            <ul>
-              <li>Advocated for brand values and boosted team sales revenue</li>
-              <li>Built trust with customers by tailoring expert advice</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="tl-item reveal" style="--delay:240ms">
-          <div class="tl-item__dot"></div>
-          <div class="tl-item__card">
-            <p class="tl-item__date mono">06/2022 — 09/2022 · Nairobi, Kenya</p>
-            <h3>IT Intern <span class="tl-item__co">· Rural Electrification &amp; Renewable Energy Corporation</span></h3>
-            <ul>
-              <li>Provided end-user IT support and troubleshooting</li>
-              <li>Installed and configured software, printers, and drivers</li>
-              <li>Documented issues in Excel and maintained IT records</li>
-            </ul>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PROJECTS ============ -->
-  <section class="section section--muted" id="projects">
-    <div class="section__inner">
-      <p class="eyebrow mono reveal">05-projects.test.js <span class="pass">✓ passed</span></p>
-      <h2 class="section__title reveal">Projects</h2>
-
-      <div class="project-filters reveal" id="projectFilters">
-        <button class="filter-btn is-active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="dev">Development</button>
-        <button class="filter-btn" data-filter="qa">QA</button>
-      </div>
-
-      <div class="project-grid" id="projectGrid">
-
-        <article class="project-card reveal" data-cat="dev">
-          <div class="project-card__head">
-            <i class="fa-solid fa-cart-shopping"></i>
-            <span class="badge">Development</span>
-          </div>
-          <h3>Express Shop</h3>
-          <p>A digital shopping platform enabling customers to browse products, manage carts, and complete purchases seamlessly.</p>
-          <div class="chip-row">
-            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">API Integration</span>
-          </div>
-        </article>
-
-        <article class="project-card reveal" data-cat="dev" style="--delay:60ms">
-          <div class="project-card__head">
-            <i class="fa-solid fa-shield-halved"></i>
-            <span class="badge">Development</span>
-          </div>
-          <h3>Insurance Management System</h3>
-          <p>Handles third-party and comprehensive cover, instalment and offline payments, policy renewals, and an admin dashboard.</p>
-          <div class="chip-row">
-            <span class="chip">Third-Party Cover</span><span class="chip">Instalments</span><span class="chip">Renewals</span><span class="chip">Admin Dashboard</span>
-          </div>
-        </article>
-
-        <article class="project-card reveal" data-cat="dev" style="--delay:120ms">
-          <div class="project-card__head">
-            <i class="fa-solid fa-house-chimney"></i>
-            <span class="badge">Development</span>
-          </div>
-          <h3>Rental Management System</h3>
-          <p>Manages tenants and properties with M-Pesa integration, automated receipts, rent collection, and reporting.</p>
-          <div class="chip-row">
-            <span class="chip">Tenant Mgmt</span><span class="chip">M-Pesa</span><span class="chip">Auto Receipts</span><span class="chip">Reports</span>
-          </div>
-        </article>
-
-        <article class="project-card reveal" data-cat="qa" style="--delay:180ms">
-          <div class="project-card__head">
-            <i class="fa-solid fa-clipboard-check"></i>
-            <span class="badge badge--qa">QA</span>
-          </div>
-          <h3>QA Testing Portfolio</h3>
-          <p>A working set of manual test cases, bug reports, API test collections, and regression &amp; smoke checklists.</p>
-          <div class="chip-row">
-            <span class="chip">Test Cases</span><span class="chip">Bug Reports</span><span class="chip">Postman Collections</span><span class="chip">Checklists</span>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ QA SHOWCASE ============ -->
-  <section class="section" id="qa">
-    <div class="section__inner">
-      <p class="eyebrow mono reveal">06-qa-suite.test.js <span class="pass">✓ passed</span></p>
-      <h2 class="section__title reveal">Quality assurance suite</h2>
-      <p class="section__lead reveal" style="--delay:60ms">
-        Before anything ships, I try to break it. Here's how that shows up in practice.
-      </p>
-
-      <div class="qa-grid">
-        <div class="qa-card reveal">
-          <i class="fa-solid fa-list-check"></i>
-          <h3>Functional &amp; Manual Testing</h3>
-          <p>Writing and executing test cases against requirements to confirm features behave as expected.</p>
-        </div>
-        <div class="qa-card reveal" style="--delay:60ms">
-          <i class="fa-solid fa-arrows-rotate"></i>
-          <h3>Regression &amp; Smoke Testing</h3>
-          <p>Re-verifying existing functionality after every change, plus fast sanity checks before deeper QA passes.</p>
-        </div>
-        <div class="qa-card reveal" style="--delay:120ms">
-          <i class="fa-solid fa-plug"></i>
-          <h3>API Testing</h3>
-          <p>Building and running Postman collections to validate endpoints, payloads, and error handling.</p>
-        </div>
-        <div class="qa-card reveal" style="--delay:180ms">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <h3>Exploratory &amp; Usability Testing</h3>
-          <p>Going off-script to surface edge cases and friction points a written test case wouldn't catch.</p>
-        </div>
-        <div class="qa-card reveal" style="--delay:240ms">
-          <i class="fa-solid fa-bug"></i>
-          <h3>Bug Reporting</h3>
-          <p>Clear, reproducible bug reports with steps, expected vs. actual behaviour, and severity.</p>
-        </div>
-        <div class="qa-card reveal" style="--delay:300ms">
-          <i class="fa-solid fa-file-lines"></i>
-          <h3>Test Planning &amp; Documentation</h3>
-          <p>Test plans and documentation that make QA repeatable for the next person on the project.</p>
-        </div>
-      </div>
-
-      <div class="stats reveal" style="--delay:200ms">
-        <div class="stat">
-          <span class="stat__num" data-count="120">0</span><span class="stat__suffix">+</span>
-          <p>Test cases written</p>
-        </div>
-        <div class="stat">
-          <span class="stat__num" data-count="350">0</span><span class="stat__suffix">+</span>
-          <p>Bugs identified</p>
-        </div>
-        <div class="stat">
-          <span class="stat__num" data-count="95">0</span><span class="stat__suffix">%</span>
-          <p>Regression coverage</p>
-        </div>
-        <div class="stat">
-          <span class="stat__num" data-count="100">0</span><span class="stat__suffix">+</span>
-          <p>API tests (Postman)</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ EDUCATION & CERTS ============ -->
-  <section class="section section--muted" id="education">
-    <div class="section__inner">
-      <p class="eyebrow mono reveal">07-education.test.js <span class="pass">✓ passed</span></p>
-      <h2 class="section__title reveal">Education &amp; certifications</h2>
-
-      <div class="edu-grid">
-        <div class="edu-card reveal">
-          <i class="fa-solid fa-graduation-cap"></i>
-          <div>
-            <h3>BSc, Information Technology</h3>
-            <p>Cooperative University of Kenya, Karen</p>
-            <p class="mono edu-date">09/2020 — 12/2024</p>
-          </div>
-        </div>
-        <div class="edu-card reveal" style="--delay:80ms">
-          <i class="fa-solid fa-school"></i>
-          <div>
-            <h3>KCSE — Grade B (Plain)</h3>
-            <p>Mary Leakey Girls' High School, Lower Kabete</p>
-            <p class="mono edu-date">01/2015 — 12/2019</p>
-          </div>
-        </div>
-      </div>
-
-      <h3 class="cert-heading reveal">Certifications in progress</h3>
-      <div class="cert-grid">
-        <div class="cert-card reveal"><i class="fa-solid fa-vial"></i><span>Software Testing Fundamentals</span></div>
-        <div class="cert-card reveal" style="--delay:40ms"><i class="fa-solid fa-plug"></i><span>Postman API Testing</span></div>
-        <div class="cert-card reveal" style="--delay:80ms"><i class="fa-solid fa-arrows-spin"></i><span>Agile Fundamentals</span></div>
-        <div class="cert-card reveal" style="--delay:120ms"><i class="fa-brands fa-js"></i><span>JavaScript</span></div>
-        <div class="cert-card reveal" style="--delay:160ms"><i class="fa-brands fa-git-alt"></i><span>Git &amp; GitHub</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT ============ -->
-  <section class="section" id="contact">
-    <div class="section__inner">
-      <p class="eyebrow mono reveal">08-contact.test.js <span class="pass">✓ passed</span></p>
-      <h2 class="section__title reveal">Let's work together</h2>
-      <p class="section__lead reveal" style="--delay:60ms">Open to Software Developer, Frontend Developer, and QA / Test Engineer roles.</p>
-
-      <div class="contact__grid">
-        <div class="contact__info reveal">
-          <a class="contact__row" href="mailto:peryshidiamuchai@gmail.com">
-            <i class="fa-solid fa-envelope"></i>
-            <div><span>Email</span><b>peryshidiamuchai@gmail.com</b></div>
-          </a>
-          <a class="contact__row" href="tel:+254722382308">
-            <i class="fa-solid fa-phone"></i>
-            <div><span>Phone</span><b>0722 382 308</b></div>
-          </a>
-          <div class="contact__row">
-            <i class="fa-solid fa-location-dot"></i>
-            <div><span>Location</span><b>Nairobi, Kenya</b></div>
-          </div>
-          <div class="contact__socials">
-            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-          </div>
-        </div>
-
-        <form class="contact__form reveal" id="contactForm" style="--delay:100ms">
-          <div class="field">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" required placeholder="Your name">
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" required placeholder="you@example.com">
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="4" required placeholder="Tell me about the role or project"></textarea>
-          </div>
-          <button type="submit" class="btn btn--primary btn--full">
-            <span class="btn__label">Send message</span>
-            <i class="fa-solid fa-paper-plane"></i>
-          </button>
-          <p class="form__status mono" id="formStatus" aria-live="polite"></p>
-        </form>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<!-- ============ FOOTER ============ -->
-<footer class="footer">
-  <div class="footer__inner">
-    <div>
-      <span class="nav__brand-mark">PM</span>
-      <p>Building it, then trying to break it — before anyone else does.</p>
-    </div>
-    <nav class="footer__links">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#qa">QA Suite</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="footer__socials">
-      <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-      <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-      <a href="mailto:peryshidiamuchai@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
     </div>
   </div>
-  <p class="footer__copy mono">© <span id="year"></span> Peryshidia Muchai — built &amp; tested with care.</p>
-</footer>
+</section>
 
-<button id="backToTop" class="back-to-top" aria-label="Back to top">
-  <i class="fa-solid fa-arrow-up"></i>
-</button>
+<section class="section" id="about">
+  <div class="section__inner">
+    <p class="eyebrow">02 — ABOUT ME</p>
+    <h2 class="section__title">Bridging Technology &amp; Business</h2>
 
-<script>
-/* =========================================================
-   YEAR
-   ========================================================= */
-document.getElementById('year').textContent = new Date().getFullYear();
+    <div class="about__grid">
+      <div>
+        <p>
+          I am an IT professional with a BSc in Information
+          Technology and a background in Software Development,
+          currently specialising in Project Coordination,
+          Software Testing, Quality Assurance and System
+          Implementation.
+        </p>
 
-/* =========================================================
-   THEME TOGGLE
-   ========================================================= */
-const root = document.documentElement;
-const themeToggle = document.getElementById('themeToggle');
+        <p>
+          Currently working with Jiva Technologies and Sugen
+          as a Project Coordinator and Testing Engineer, I
+          coordinate technology projects, facilitate system
+          testing, track deliverables and support successful
+          system adoption.
+        </p>
 
-function applyTheme(theme){
-  if(theme === 'dark'){
-    root.classList.add('dark');
-    themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
-  } else {
-    root.classList.remove('dark');
-    themeToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
-  }
-}
+        <p>
+          My experience includes requirements gathering,
+          User Acceptance Testing (UAT), defect tracking,
+          stakeholder engagement, project monitoring and
+          technical documentation.
+        </p>
 
-// Respect system preference on first load (no storage dependency required)
-const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-applyTheme(prefersDark ? 'dark' : 'light');
+        <p>
+          I am passionate about bridging the gap between
+          technology and business operations, ensuring that
+          digital solutions are reliable, practical and
+          successfully adopted by their intended users.
+        </p>
+      </div>
 
-themeToggle.addEventListener('click', () => {
-  const isDark = root.classList.contains('dark');
-  applyTheme(isDark ? 'light' : 'dark');
-});
+      <div class="config-card">
+        <h3 class="config-card__title mono">
+          # professional_profile
+        </h3>
+        <ul class="config-list">
+          <li><span>Degree</span><b>BSc Information Technology</b></li>
+          <li><span>University</span><b>Cooperative University of Kenya</b></li>
+          <li><span>Location</span><b>Nairobi, Kenya</b></li>
+          <li><span>Focus</span><b>Project Coordination &amp; QA</b></li>
+          <li><span>Specialisation</span><b>System Implementation</b></li>
+          <li><span>Background</span><b>Software Development</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-/* =========================================================
-   MOBILE MENU
-   ========================================================= */
-const menuToggle = document.getElementById('menuToggle');
-const navLinks = document.getElementById('navLinks');
+<section class="section" id="experience">
+  <div class="section__inner">
+    <p class="eyebrow">04 — CAREER JOURNEY</p>
+    <h2 class="section__title">Professional Experience</h2>
+    <p class="section__lead">
+      My experience across technology, project delivery,
+      software development and customer engagement.
+    </p>
 
-menuToggle.addEventListener('click', () => {
-  navLinks.classList.toggle('is-open');
-  const icon = menuToggle.querySelector('i');
-  icon.classList.toggle('fa-bars');
-  icon.classList.toggle('fa-xmark');
-});
+    <div class="timeline">
 
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('is-open');
-    const icon = menuToggle.querySelector('i');
-    icon.classList.add('fa-bars');
-    icon.classList.remove('fa-xmark');
-  });
-});
+      <div class="tl-item">
+        <span class="tl-item__dot"></span>
+        <div class="tl-item__card">
+          <div class="tl-item__date mono">
+            07/09/2026 — PRESENT · NAIROBI, KENYA
+          </div>
 
-/* =========================================================
-   SCROLL PROGRESS + BACK TO TOP + STICKY NAV STATE
-   ========================================================= */
-const scrollProgress = document.getElementById('scrollProgress');
-const backToTop = document.getElementById('backToTop');
+          <h3>
+            Project Coordinator &amp; Testing Engineer
+            <span class="tl-item__co">
+              · Jiva Technologies &amp; Sugen
+            </span>
+          </h3>
 
-function onScroll(){
-  const scrollTop = window.scrollY;
-  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-  scrollProgress.style.width = pct + '%';
-  backToTop.classList.toggle('is-visible', scrollTop > 600);
-}
-window.addEventListener('scroll', onScroll, { passive:true });
-onScroll();
+          <ul>
+            <li>
+              Coordinate technology projects, implementation
+              activities and project deliverables.
+            </li>
+            <li>
+              Facilitate software testing, identify bugs and
+              validate system functionality against requirements.
+            </li>
+            <li>
+              Coordinate User Acceptance Testing (UAT) and
+              gather feedback from stakeholders and end users.
+            </li>
+            <li>
+              Track project milestones, deadlines, outstanding
+              tasks and action items.
+            </li>
+            <li>
+              Gather, document and communicate business and
+              system requirements.
+            </li>
+            <li>
+              Collaborate with developers and stakeholders
+              to resolve system issues.
+            </li>
+            <li>
+              Support system rollouts, user onboarding and
+              change management to ensure smooth adoption.
+            </li>
+            <li>
+              Prepare project reports, meeting minutes and
+              implementation updates.
+            </li>
+          </ul>
 
-backToTop.addEventListener('click', () => {
-  window.scrollTo({ top:0, behavior:'smooth' });
-});
+          <div class="tl-item__key">
+            <b>Key Focus:</b> Project Delivery, QA, UAT,
+            System Implementation &amp; Digital Transformation.
+          </div>
+        </div>
+      </div>
 
-document.getElementById('scrollHint').addEventListener('click', () => {
-  document.getElementById('about').scrollIntoView({ behavior:'smooth' });
-});
+      <div class="tl-item">
+        <span class="tl-item__dot"></span>
+        <div class="tl-item__card">
+          <div class="tl-item__date mono">
+            01/2025 — 08/2026 · NAIROBI, KENYA
+          </div>
 
-/* =========================================================
-   ACTIVE NAV HIGHLIGHTING
-   ========================================================= */
-const sections = document.querySelectorAll('main section[id]');
-const navAnchors = document.querySelectorAll('[data-nav]');
+          <h3>
+            Software Developer
+            <span class="tl-item__co">· Nanatech Ltd</span>
+          </h3>
 
-const navObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if(entry.isIntersecting){
-      const id = entry.target.getAttribute('id');
-      navAnchors.forEach(a => {
-        a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`);
-      });
-    }
-  });
-}, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+          <ul>
+            <li>Developed and maintained web applications.</li>
+            <li>Collaborated with teams to design and deploy solutions.</li>
+            <li>Debugged and optimised applications.</li>
+            <li>Performed software testing and validated fixes.</li>
+            <li>Conducted regression testing before releases.</li>
+          </ul>
+        </div>
+      </div>
 
-sections.forEach(sec => navObserver.observe(sec));
+      <div class="tl-item">
+        <span class="tl-item__dot"></span>
+        <div class="tl-item__card">
+          <div class="tl-item__date mono">
+            04/2023 — 12/2024 · NAIROBI, KENYA
+          </div>
+          <h3>
+            Social Media Manager
+            <span class="tl-item__co">· Chacha Gents Wear</span>
+          </h3>
+          <ul>
+            <li>Managed social media accounts and online engagement.</li>
+            <li>Supported online sales and customer engagement.</li>
+          </ul>
+        </div>
+      </div>
 
-/* =========================================================
-   TYPING EFFECT
-   ========================================================= */
-const roles = ['Software Developer', 'QA Engineer', 'Frontend Developer', 'Problem Solver'];
-const typedEl = document.getElementById('typedRole');
-let roleIndex = 0, charIndex = 0, deleting = false;
+      <div class="tl-item">
+        <span class="tl-item__dot"></span>
+        <div class="tl-item__card">
+          <div class="tl-item__date mono">
+            11/2022 — 04/2023 · NAIROBI, KENYA
+          </div>
+          <h3>
+            Brand Ambassador
+            <span class="tl-item__co">· Toptouch Marketing</span>
+          </h3>
+          <ul>
+            <li>Promoted brand identity and engaged customers.</li>
+            <li>Built customer relationships through brand activities.</li>
+          </ul>
+        </div>
+      </div>
 
-function typeLoop(){
-  const current = roles[roleIndex];
+      <div class="tl-item">
+        <span class="tl-item__dot"></span>
+        <div class="tl-item__card">
+          <div class="tl-item__date mono">
+            09/2022 — 11/2022 · NAIROBI, KENYA
+          </div>
+          <h3>
+            Brand Ambassador
+            <span class="tl-item__co">· Tradco Ltd</span>
+          </h3>
+          <ul>
+            <li>Promoted brand values and supported sales activities.</li>
+            <li>Engaged customers and provided product information.</li>
+          </ul>
+        </div>
+      </div>
 
-  if(!deleting){
-    charIndex++;
-    typedEl.textContent = current.slice(0, charIndex);
-    if(charIndex === current.length){
-      deleting = true;
-      setTimeout(typeLoop, 1400);
-      return;
-    }
-  } else {
-    charIndex--;
-    typedEl.textContent = current.slice(0, charIndex);
-    if(charIndex === 0){
-      deleting = false;
-      roleIndex = (roleIndex + 1) % roles.length;
-    }
-  }
-  setTimeout(typeLoop, deleting ? 35 : 65);
-}
-typeLoop();
+      <div class="tl-item">
+        <span class="tl-item__dot"></span>
+        <div class="tl-item__card">
+          <div class="tl-item__date mono">
+            06/2022 — 09/2022 · NAIROBI, KENYA
+          </div>
+          <h3>
+            IT Intern
+            <span class="tl-item__co">
+              · Rural Electrification &amp; Renewable Energy Corporation
+            </span>
+          </h3>
+          <ul>
+            <li>Provided end-user IT support and troubleshooting.</li>
+            <li>Installed and configured software and peripherals.</li>
+            <li>Maintained IT records and documented technical issues.</li>
+          </ul>
+        </div>
+      </div>
 
-/* =========================================================
-   SCROLL REVEAL
-   ========================================================= */
-const revealEls = document.querySelectorAll('.reveal');
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if(entry.isIntersecting){
-      entry.target.classList.add('is-visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.15 });
-
-revealEls.forEach(el => revealObserver.observe(el));
-
-/* =========================================================
-   ANIMATED SKILL BARS
-   ========================================================= */
-const bars = document.querySelectorAll('.bar');
-const barObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if(entry.isIntersecting){
-      const fill = entry.target.querySelector('.bar__fill');
-      const value = entry.target.getAttribute('data-value');
-      fill.style.width = value + '%';
-      barObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.4 });
-
-bars.forEach(bar => barObserver.observe(bar));
-
-/* =========================================================
-   ANIMATED COUNTERS
-   ========================================================= */
-const statNums = document.querySelectorAll('.stat__num');
-const statObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if(entry.isIntersecting){
-      const el = entry.target;
-      const target = parseInt(el.getAttribute('data-count'), 10);
-      const duration = 1400;
-      const start = performance.now();
-
-      function tick(now){
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.round(eased * target);
-        if(progress < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-      statObserver.unobserve(el);
-    }
-  });
-}, { threshold: 0.5 });
-
-statNums.forEach(el => statObserver.observe(el));
-
-/* =========================================================
-   PROJECT FILTERING
-   ========================================================= */
-const filterBtns = document.querySelectorAll('.filter-btn');
-const projectCards = document.querySelectorAll('.project-card');
-
-filterBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    filterBtns.forEach(b => b.classList.remove('is-active'));
-    btn.classList.add('is-active');
-    const filter = btn.getAttribute('data-filter');
-
-    projectCards.forEach(card => {
-      const match = filter === 'all' || card.getAttribute('data-cat') === filter;
-      card.classList.toggle('is-hidden', !match);
-    });
-  });
-});
-
-/* =========================================================
-   CONTACT FORM (front-end only — wire up to a backend/email
-   service of your choice, e.g. Formspree, EmailJS, etc.)
-   ========================================================= */
-const contactForm = document.getElementById('contactForm');
-const formStatus = document.getElementById('formStatus');
-
-contactForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  formStatus.textContent = 'Sending…';
-
-  setTimeout(() => {
-    formStatus.textContent = '✓ Message received — I\u2019ll reply within a day or two.';
-    contactForm.reset();
-  }, 900);
-});
-
-</script>
-</body>
-</html>
+    </div>
+  </div>
+</section>
